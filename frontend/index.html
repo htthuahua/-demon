@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>收款购买</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="header">
+      <h1>商品购买</h1>
+      <p>选择商品，扫码支付</p>
+    </div>
+
+    <div id="productList" class="product-list">
+      <div class="loading">加载商品中...</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="pay-section">
+      <div class="pay-inner">
+        <div class="pay-summary">
+          <span id="selectedName">请选择商品</span>
+          <span class="pay-total" id="selectedPrice">0.00</span>
+        </div>
+        <button class="pay-btn" id="payBtn" disabled>立即支付</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 支付弹窗 -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal">
+      <h2>微信扫码支付</h2>
+      <div class="order-info" id="orderInfo"></div>
+
+      <!-- 个人收款码模式：分步引导 -->
+      <div id="personalGuide" class="personal-guide" style="display:none;">
+        <div class="amount-highlight">
+          <span class="amount-label">请支付金额</span>
+          <span class="modal-amount" id="modalAmount"></span>
+          <button class="copy-amount-btn" id="copyAmountBtn">复制金额</button>
+        </div>
+        <div class="pay-steps">
+          <div class="step"><span class="step-num">1</span>用微信扫描下方收款码</div>
+          <div class="step"><span class="step-num">2</span>在付款页面输入上方金额</div>
+          <div class="step"><span class="step-num">3</span>输入支付密码完成付款</div>
+        </div>
+      </div>
+
+      <!-- 固定金额收款码模式 -->
+      <div id="fixedGuide" class="personal-guide" style="display:none;">
+        <div class="amount-highlight" style="background:linear-gradient(135deg,#e8f4fd,#d6ebfa);">
+          <span class="amount-label">支付金额（已锁定）</span>
+          <span class="modal-amount" id="fixedAmount" style="color:#1677ff;"></span>
+        </div>
+        <div class="pay-steps">
+          <div class="step"><span class="step-num">1</span>用微信扫描下方收款码</div>
+          <div class="step"><span class="step-num">2</span>金额已自动填写，确认无误</div>
+          <div class="step"><span class="step-num">3</span>输入支付密码即可完成付款</div>
+        </div>
+      </div>
+
+      <!-- 商户模式：金额自动填写 -->
+      <div id="nativeAmount" style="display:none;">
+        <div class="modal-amount" id="modalAmountNative"></div>
+      </div>
+
+      <div class="qrcode-box" id="qrcodeBox">
+        <div class="qrcode-placeholder">收款码加载中...</div>
+      </div>
+      <p id="payTip" class="pay-tip">请使用微信扫描上方二维码完成支付</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelPay">取消</button>
+        <button class="btn-confirm" id="confirmPay">我已完成支付</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

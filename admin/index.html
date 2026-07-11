@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div class="login-page" id="loginPage">
+    <div class="login-box">
+      <h1>后台管理</h1>
+      <p>收款系统管理面板</p>
+      <div class="form-group">
+        <label>管理员密码</label>
+        <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary" id="loginBtn">登 录</button>
+      <p style="text-align:center;margin-top:16px;font-size:12px;color:#999;">默认密码：admin123</p>
+    </div>
+  </div>
+
+  <!-- 管理面板 -->
+  <div class="admin-layout" id="adminLayout">
+    <aside class="sidebar">
+      <h2>收款管理</h2>
+      <a class="nav-item active" data-panel="dashboard">📊 收入概览</a>
+      <a class="nav-item" data-panel="products">📦 商品管理</a>
+      <a class="nav-item" data-panel="orders">📋 订单记录</a>
+      <a class="nav-item" data-panel="qrcode">💰 收款码设置</a>
+      <a class="nav-item" id="logoutBtn" style="margin-top:auto;">🚪 退出登录</a>
+    </aside>
+
+    <main class="main-content">
+      <!-- 收入概览 -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="page-header">
+          <h1>收入概览</h1>
+          <p>查看商品售卖收入统计</p>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="label">总收入</div>
+            <div class="value revenue" id="totalRevenue">0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">今日收入</div>
+            <div class="value revenue" id="todayRevenue">0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">已支付订单</div>
+            <div class="value" id="paidCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">待支付订单</div>
+            <div class="value" id="pendingCount">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>商品销售排行</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>商品名称</th>
+                <th>销售数量</th>
+                <th>销售收入</th>
+              </tr>
+            </thead>
+            <tbody id="salesTable">
+              <tr class="empty-row"><td colspan="3">暂无销售数据</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 商品管理 -->
+      <div class="panel" id="panel-products">
+        <div class="page-header">
+          <h1>商品管理</h1>
+          <p>添加、编辑和删除商品</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>商品列表</h3>
+            <button class="btn btn-primary btn-sm" id="addProductBtn">+ 添加商品</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>描述</th>
+                <th>价格</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="productTable">
+              <tr class="empty-row"><td colspan="6">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 订单记录 -->
+      <div class="panel" id="panel-orders">
+        <div class="page-header">
+          <h1>订单记录</h1>
+          <p>查看所有购买订单</p>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>订单号</th>
+                <th>商品</th>
+                <th>金额</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>支付时间</th>
+              </tr>
+            </thead>
+            <tbody id="orderTable">
+              <tr class="empty-row"><td colspan="6">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 支付配置 -->
+      <div class="panel" id="panel-qrcode">
+        <div class="page-header">
+          <h1>收款码设置</h1>
+          <p>上传微信「设置收款金额」生成的二维码，顾客扫码后只需输入密码</p>
+        </div>
+
+        <div class="card" style="padding:24px;margin-bottom:20px;">
+          <h3 style="margin-bottom:8px;">固定金额收款码（推荐）</h3>
+          <p style="font-size:13px;color:#6b7280;margin-bottom:16px;line-height:1.8;">
+            <strong>操作步骤：</strong><br>
+            1. 打开微信 → 我 → 服务 → 收付款 → 二维码收款<br>
+            2. 点击「设置金额」，输入与商品相同的价格（如 2.00 元）<br>
+            3. 截图保存生成的收款码，在下方按金额上传<br>
+            4. 顾客购买对应价格的商品时，会自动展示该收款码，扫码后金额已填好，只需输入密码
+          </p>
+
+          <div style="display:flex;gap:12px;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;">
+            <div class="form-group" style="margin:0;flex:1;min-width:120px;">
+              <label>金额（元）</label>
+              <input type="number" id="fixedAmount" step="0.01" min="0.01" placeholder="如 2.00">
+            </div>
+            <button class="btn btn-primary btn-sm" id="selectFixedFile" style="margin-bottom:0;">选择图片并上传</button>
+            <input type="file" id="fixedQrcodeInput" accept="image/*" style="display:none;">
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>金额</th>
+                <th>收款码预览</th>
+                <th>上传时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="fixedQrcodeTable">
+              <tr class="empty-row"><td colspan="4">暂无固定金额收款码</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="padding:24px;margin-bottom:20px;">
+          <h3 style="margin-bottom:8px;">通用收款码（备用）</h3>
+          <p style="font-size:13px;color:#6b7280;margin-bottom:16px;line-height:1.6;">
+            未上传对应金额的固定收款码时使用。顾客扫码后需要手动输入金额。
+          </p>
+          <div class="upload-area" id="uploadArea">
+            <p>点击或拖拽上传通用个人收款码</p>
+            <p style="font-size:12px;color:#999;margin-top:8px;">支持 JPG、PNG、GIF、WebP，最大 5MB</p>
+            <div id="currentQrcode"></div>
+          </div>
+          <input type="file" id="qrcodeInput" accept="image/*" style="display:none;">
+        </div>
+
+        <details class="card" style="padding:24px;">
+          <summary style="cursor:pointer;font-weight:600;color:#6b7280;">高级：微信支付商户配置（有商户号才需要）</summary>
+          <p style="font-size:13px;color:#6b7280;margin:16px 0;line-height:1.6;">
+            如果你有微信支付商户号，配置后系统可自动为每笔订单生成收款码，无需手动上传。
+          </p>
+          <div class="form-group">
+            <label>AppID</label>
+            <input type="text" id="wxAppId" placeholder="wx开头的应用ID">
+          </div>
+          <div class="form-group">
+            <label>商户号</label>
+            <input type="text" id="wxMchId" placeholder="微信支付商户号">
+          </div>
+          <div class="form-group">
+            <label>API密钥</label>
+            <input type="password" id="wxApiKey" placeholder="微信支付API密钥">
+          </div>
+          <div class="form-group">
+            <label>回调地址（选填）</label>
+            <input type="text" id="wxNotifyUrl" placeholder="https://你的域名/api/wechat/notify">
+          </div>
+          <button class="btn btn-primary" id="saveWxConfig" style="width:auto;">保存商户配置</button>
+          <p id="wxConfigStatus" style="margin-top:12px;font-size:13px;"></p>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <!-- 商品编辑弹窗 -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box">
+      <h3 id="productModalTitle">添加商品</h3>
+      <div class="form-group">
+        <label>商品名称</label>
+        <input type="text" id="productName" placeholder="请输入商品名称">
+      </div>
+      <div class="form-group">
+        <label>商品描述</label>
+        <textarea id="productDesc" rows="2" placeholder="商品描述（可选）"></textarea>
+      </div>
+      <div class="form-group">
+        <label>价格（元）</label>
+        <input type="number" id="productPrice" step="0.01" min="0" placeholder="0.00">
+      </div>
+      <div class="form-group">
+        <label>状态</label>
+        <select id="productStatus">
+          <option value="1">上架</option>
+          <option value="0">下架</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="cancelProduct" style="background:#f0f2f5;">取消</button>
+        <button class="btn btn-primary" id="saveProduct">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
